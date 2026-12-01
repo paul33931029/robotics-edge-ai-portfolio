@@ -1,0 +1,210 @@
+RosCommunicator:
+  ros__parameters:
+    # --------------------------------------------------------------------------
+    # Global controller
+    # --------------------------------------------------------------------------
+    recovery_enabled: true
+    nav_goal_republish_sec: 1.0
+
+    # Shared labels
+    bear_label: bear
+    door_label: door
+    knob_label: knob
+    bridge_label: bridge
+
+    # Shared behavior
+    observe_seconds: 5.0
+    align_deadband_px: 80.0
+    approach_stop_distance_m: 0.55
+    door_stop_distance_m: 0.8
+    knob_stop_distance_m: 0.45
+    bridge_cross_seconds: 8.0
+    clear_push_seconds: 4.0
+
+    # Shared arm fallback modes
+    pickup_arm_mode: catch2
+    unlock_arm_mode: forward
+
+    # --------------------------------------------------------------------------
+    # Final sequence mode
+    # --------------------------------------------------------------------------
+    final_sequence: "task2,task1,task3"
+    chain_setup_enabled: true
+    chain_setup_before_tasks: "task1,task3"
+    chain_setup_use_task2_pre_entry: true
+    chain_setup_goal_x: 0.0
+    chain_setup_goal_y: 0.0
+    chain_setup_goal_tolerance_m: 0.20
+    chain_setup_forward_action: FORWARD_SLOW
+    chain_setup_forward_seconds: 2.0
+    chain_skip_task1_pre_search: true
+    chain_skip_task3_pre_nav: true
+
+    # --------------------------------------------------------------------------
+    # Task 1 - Search and target acquisition
+    # --------------------------------------------------------------------------
+    task1_pre_search_enabled: true
+    task1_pre_search_seconds: 2.0
+    task1_pre_search_forward_speed: 120.0
+
+    task1_detect_depth_m: 2.5
+    task1_search_lock_depth_m: 2.5
+    task1_target_timeout_s: 0.8
+    task1_lock_confirm_seconds: 0.25
+    task1_lock_switch_closer_margin_m: 0.12
+
+    task1_scan_left_seconds: 1.7
+    task1_scan_right_seconds: 1.7
+    task1_wander_seconds: 3.0
+
+    # Task 1 - Visual servo and approach
+    task1_align_deadband_px: 30.0
+    task1_align_pause_seconds: 5.0
+    task1_near_depth_m: 0.5
+    task1_pickup_trigger_distance_m: 0.42
+    task1_depth_stable_window_s: 2.0
+    task1_depth_stable_delta_m: 0.02
+
+    task1_fast_wheel_speed: 200.0
+    task1_slow_wheel_speed: 100.0
+    task1_wander_wheel_speed: 300.0
+    task1_rotate_wheel_speed: 350.0
+    task1_align_rotate_min_speed: 220.0
+
+    # Task 1 - Home sampling and return
+    task1_home_save_delay_s: 2.0
+    task1_home_pose_sample_window_s: 1.5
+    task1_home_tolerance_m: 0.10
+    task1_yaw_tolerance_rad: 0.08
+
+    task1_return_mode: nav2
+    task1_return_home_wheel_speed: 150.0
+    task1_return_obstacle_stop_distance_m: 0.60
+    task1_return_avoid_forward_speed: 30.0
+    task1_return_avoid_turn_speed: 280.0
+    task1_return_avoid_stuck_seconds: 0.6
+    task1_return_avoid_clearance_gain_m: 0.15
+    task1_return_escape_reverse_seconds: 2.0
+    task1_return_escape_reverse_speed: 110.0
+
+    # Task 1 - Drop zone
+    task1_use_drop_goal: true
+    task1_drop_goal_x: 0.0
+    task1_drop_goal_y: 0.0
+    task1_drop_goal_tolerance_m: 0.35
+
+    # Task 1 - Pickup strategy and arm poses
+    task1_pickup_strategy: sequence
+    task1_pre_grasp_sequence: "angles=150/60/70/70/15"
+    task1_grip_sequence: "angles=150/60/29/29/15"
+    task1_lift_sequence: "angles=100/90/29/29/15"
+    task1_drop_sequence: "angles=150/60/29/29/15"
+    task1_release_sequence: "angles=150/60/70/70/15"
+
+    # --------------------------------------------------------------------------
+    # Task 2 - Fixed-waypoint bridge routine
+    # --------------------------------------------------------------------------
+    task2_pre_grasp_enabled: true
+
+    # Task 2 - Optional scripted move before bridge navigation
+    task2_pre_bridge_enabled: false
+    task2_pre_bridge_action: FORWARD_SLOW
+    task2_pre_bridge_seconds: 6.0
+
+    # Task 2 - Optional bridge pre-entry waypoint
+    task2_pre_entry_enabled: true
+    task2_pre_entry_x: 1.2908759243539586
+    task2_pre_entry_y: 0.01471198025472882
+    task2_pre_entry_tolerance_m: 0.1
+
+    # Task 2 - Fixed bridge entry waypoint and yaw
+    # Leave x/y at 0.0/0.0 until you measure the V5.4 bridge entry pose.
+    task2_bridge_entry_x: 0.8369728648045047
+    task2_bridge_entry_y: 0.33447738554591083
+    task2_bridge_entry_tolerance_m: 0.10
+    task2_bridge_entry_yaw_deg: 88.51
+    task2_bridge_entry_yaw_tolerance_deg: 4.0
+
+    # Task 2 - Scripted bridge traversal
+    task2_bridge_mount_action: FORWARD
+    task2_bridge_mount_seconds: 8.02
+    task2_bridge_exit_action: FORWARD
+    task2_bridge_exit_seconds: 5.0
+    task2_bridge_pickup_mode: scripted
+    task2_scripted_pickup_pause_seconds: 0.3
+
+    # Task 2 - Bridge-top bear search and lock
+    # Used only when task2_bridge_pickup_mode is "vision".
+    task2_detect_depth_m: 2.5
+    task2_search_lock_depth_m: 1.0
+    task2_target_timeout_s: 0.8
+    task2_bridge_scan_left_seconds: 1.5
+    task2_bridge_scan_right_seconds: 1.5
+    task2_bridge_nudge_forward_seconds: 0.8
+
+    # Task 2 - Visual servo and pickup
+    task2_align_deadband_px: 30.0
+    task2_align_pause_seconds: 5.0
+    task2_near_depth_m: 0.5
+    task2_pickup_trigger_distance_m: 0.42
+    task2_depth_stable_window_s: 2.0
+    task2_depth_stable_delta_m: 0.02
+
+    task2_fast_wheel_speed: 200.0
+    task2_slow_wheel_speed: 100.0
+    task2_rotate_wheel_speed: 350.0
+    task2_align_rotate_min_speed: 220.0
+
+    # Task 2 - Optional post-bridge Nav2 staging waypoint
+    task2_nav_return_staging_enabled: true
+    task2_return_staging_x: 0.9024194976837655
+    task2_return_staging_y: 3.0451540281807155
+    task2_return_staging_tolerance_m: 0.15
+
+    # Task 2 - Optional post-staging escape and return rejoin waypoint
+    task2_return_escape_enabled: false
+    task2_return_escape_action: LEFT_FRONT
+    task2_return_escape_seconds: 1.2
+
+    task2_nav_return_rejoin_enabled: true
+    task2_return_rejoin_x: -0.15149615747883917
+    task2_return_rejoin_y: 2.725045983577613
+    task2_return_rejoin_tolerance_m: 0.1
+
+    # --------------------------------------------------------------------------
+    # Task 3 - Goal-driven door routine
+    # --------------------------------------------------------------------------
+    task3_use_nav_goal: true
+    task3_door_goal_x: 3.105431952901964
+    task3_door_goal_y: 1.6723453311581216
+    task3_goal_tolerance_m: 0.15
+    task3_search_action: CLOCKWISE_ROTATION_SLOW
+    task3_clear_action: RIGHT_FRONT
+
+    # Task 3 - Pre-navigation setup
+    task3_preset_at_start: true
+    task3_pre_nav_enabled: true
+    task3_pre_nav_action: FORWARD_SLOW
+    task3_pre_nav_seconds: 5.0
+
+    # Task 3 - Goal-only / yaw alignment mode
+    task3_goal_only_mode: true
+    task3_use_knob_detection: false
+    task3_align_to_start_yaw: true
+    task3_goal_yaw_deg: 0.0
+    task3_goal_yaw_tolerance_deg: 4.5
+
+    # Task 3 - Arm and contact sequence
+    task3_preset_sequence: "angles=100/100/15/15/15"
+    task3_raise_sequence: "angles=40/100/15/15/15"
+    task3_lower_sequence: "angles=100/100/15/15/15"
+    task3_contact_drive_action: FORWARD_SLOW
+    task3_contact_drive_seconds: 3.6
+    task3_pre_lower_yaw_nudge_enabled: true
+    task3_pre_lower_yaw_offset_deg: 13.0
+    task3_pre_lower_yaw_tolerance_deg: 1.5
+    task3_clear_until_manual_stop: true
+
+    # Task 3 - Optional unlock sequence override
+    task3_unlock_sequence: ""
+    task3_post_unlock_sequence: ""

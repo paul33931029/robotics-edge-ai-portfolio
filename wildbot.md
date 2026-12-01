@@ -1,6 +1,8 @@
 # ROS 2／Unity 移動機器人與 WildBot
 
-[回作品集首頁](README.md)
+[回作品集首頁](README.md) · [原始碼](projects/wildbot-ros2/README.md)
+
+原始碼目錄包含ROS 2 狀態機、任務參數與啟動檔，建置與執行依賴列在目錄說明。
 
 機器導航與探索課程的 Group 3 專題，用 ROS 2 串接移動底盤、視覺辨識與五關節機械臂。團隊在 Unity／PROS Twin 環境開發任務流程，並將導航與物件抓取帶到 2026 WildBot 機器人挑戰賽的實體賽道進行整合與測試。我在 WildBot 擔任隊長。
 

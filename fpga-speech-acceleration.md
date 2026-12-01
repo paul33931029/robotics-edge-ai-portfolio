@@ -1,6 +1,8 @@
 # FPGA 語音辨識加速
 
-[回作品集首頁](README.md)
+[回作品集首頁](README.md) · [原始碼](projects/aaml-fpga/README.md)
+
+原始碼目錄包含脈動陣列、運算元件與 TPU 頂層 Verilog，建置與執行依賴列在目錄說明。
 
 國立陽明交通大學「機器學習加速器架構」期末小組專題。使用 Nexys A7-100T FPGA 與 CFU-Playground，加速剪枝與量化後的 Wav2Letter 自動語音辨識模型。
 
